@@ -38,7 +38,7 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("digite de 1 a 3 prioridade");
+                    System.out.println("digite de 1 a 3 prioridade:");
                     String prio1 = sc.nextLine();
                     TarefaService.ListarPorPrioridade(prio1);
                     break;
