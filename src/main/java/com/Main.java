@@ -1,16 +1,14 @@
 package com;
-
 import com.model.Tarefa;
 import com.service.TarefaService;
-
-import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
-        int op;
+        String op;
+        int opcao = 0;
         do {
             System.out.println("=========MENU=========");
             System.out.println("1° Cadastrar tarefa");
@@ -21,19 +19,28 @@ public class Main {
 
             System.out.println("digite uma opção");
             try {
-                op = sc.nextInt();
-            } catch (Exception e) {
-                throw new InputMismatchException("erro na digitação");
-            }
-            sc.nextLine();
+                op = sc.nextLine();
+                opcao = Integer.parseInt(op);
 
-            switch (op) {
+            } catch (NumberFormatException e) {
+                opcao = 0;
+                System.out.println("letras ou numeros invalidos");
+            }
+
+            switch (opcao) {
                 case 1:
                     System.out.println("digite a tarefa");
                     String nomeAtv = sc.nextLine();
 
                     System.out.println("digite de 1 a 3 prioridade");
-                    int prio = sc.nextInt();
+                    int prio = 0;
+                    try {
+                        String p = sc.nextLine();
+                        prio = Integer.parseInt(p);
+                    } catch (NumberFormatException e) {
+                        System.out.println("letras ou numeros invalidos");
+                        break;
+                    }
 
 
                     Tarefa tarefa = new Tarefa(nomeAtv, prio);
@@ -56,7 +63,7 @@ public class Main {
 
             }
 
-        } while (op != 5);
+        } while (opcao != 5);
         System.out.println("saindo");
     }
 }

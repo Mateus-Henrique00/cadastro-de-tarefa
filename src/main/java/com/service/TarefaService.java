@@ -13,7 +13,9 @@ public class TarefaService {
         System.out.println("tarefa adicionada com sucesso");
     }
 
-    public static void listarPorPrioridade(int n) {
+    public static void listarPorPrioridade(String n) {
+        //List<Tarefa> u = lista.stream().filter(T -> T.getPrioridade()).toList();
+        //System.out.println(u);
     }
 
     public static void removerTarefa(String nome) {
