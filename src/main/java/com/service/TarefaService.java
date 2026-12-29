@@ -1,7 +1,6 @@
-package Com.service;
+package com.service;
 
-import Com.enums.Processo;
-import Com.model.Tarefa;
+import com.model.Tarefa;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,18 +13,15 @@ public class TarefaService {
         System.out.println("tarefa adicionada com sucesso");
     }
 
-    public static void ListarPorPrioridade(String n) {
-        List<Tarefa> u = lista.stream().filter(T -> T.getPrioridade().equals(n)).toList();
-        System.out.println(u);
+    public static void listarPorPrioridade(int n) {
     }
 
     public static void removerTarefa(String nome) {
-        lista.removeIf(tarefa -> tarefa.getTitulo().equals(nome));
+
         System.out.println("tarefa removida com sucesso");
     }
 
-    public static void atulizarStatus(String nomeTitulo, String n) {
-        ;
+    public void atulizarStatus(String nomeTitulo, String n) {
     }
 
 

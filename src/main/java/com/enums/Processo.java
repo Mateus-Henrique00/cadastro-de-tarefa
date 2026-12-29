@@ -1,4 +1,4 @@
-package Com.enums;
+package com.enums;
 
 public enum Processo {
     CONCLUIDO,

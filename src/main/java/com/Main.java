@@ -1,10 +1,9 @@
-package Com;
+package com;
 
-import Com.enums.Processo;
-import Com.model.Tarefa;
-import Com.service.TarefaService;
+import com.model.Tarefa;
+import com.service.TarefaService;
 
-import java.sql.SQLData;
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
@@ -21,7 +20,11 @@ public class Main {
             System.out.println("5° sair");
 
             System.out.println("digite uma opção");
-            op = sc.nextInt();
+            try {
+                op = sc.nextInt();
+            } catch (Exception e) {
+                throw new InputMismatchException("erro na digitação");
+            }
             sc.nextLine();
 
             switch (op) {
@@ -30,7 +33,7 @@ public class Main {
                     String nomeAtv = sc.nextLine();
 
                     System.out.println("digite de 1 a 3 prioridade");
-                    String prio = sc.nextLine();
+                    int prio = sc.nextInt();
 
 
                     Tarefa tarefa = new Tarefa(nomeAtv, prio);
@@ -38,18 +41,10 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.println("digite de 1 a 3 prioridade:");
-                    String prio1 = sc.nextLine();
-                    TarefaService.ListarPorPrioridade(prio1);
+
                     break;
 
                 case 3:
-                    System.out.println("deseja atualizar qual tarefa: ");
-                    String atv = sc.nextLine();
-
-                    System.out.println("situação da tarefa: ");
-                    String res = sc.nextLine();
-                    TarefaService.atulizarStatus(atv,res);
 
 
                     break;

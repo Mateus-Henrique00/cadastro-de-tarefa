@@ -1,27 +1,25 @@
-package Com.model;
+package com.model;
 
-import Com.enums.Processo;
+import com.enums.Processo;
 
 public class Tarefa {
+    private static int contador = 1;
     private  int ID;
     private String titulo;
-    private String prioridade;
-    private Processo statusAtv = null;
+    private int prioridade;
+    private Processo statusAtv;
 
     public Tarefa() {
     }
 
-    public Tarefa( String titulo, String prioridade) {
-        this.ID = ID;
+    public Tarefa(String titulo, int prioridade) {
         this.titulo = titulo;
         this.prioridade = prioridade;
-    }
+        this.ID = contador ++;
 
-    public Tarefa(String titulo, String prioridade, Processo statusAtv) {
-        this.titulo = titulo;
-        this.prioridade = prioridade;
-        this.statusAtv = statusAtv;
+
     }
+    ;
 
     public String getTitulo() {
         return titulo;
@@ -31,11 +29,11 @@ public class Tarefa {
         this.titulo = titulo;
     }
 
-    public String getPrioridade() {
+    public int getPrioridade() {
         return prioridade;
     }
 
-    public void setPrioridade(String prioridade) {
+    public void setPrioridade(int prioridade) {
         this.prioridade = prioridade;
     }
 
