@@ -22,10 +22,6 @@ class TarefaServiceTest {
     }
 
     @Test
-    void listarPorPrioridade() {
-    }
-
-    @Test
     void removerTarefa() {
         Tarefa tarefa = new Tarefa("Correr",1);
         TarefaService.adicinarTarefa(tarefa);
