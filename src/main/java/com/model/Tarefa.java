@@ -45,6 +45,10 @@ public class Tarefa {
         this.statusAtv = statusAtv;
     }
 
+    public int getID() {
+        return ID;
+    }
+
     @Override
     public String toString() {
         return "Tarefa{" +

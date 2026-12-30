@@ -1,5 +1,6 @@
 package com.service;
 
+import com.enums.Status;
 import com.model.Tarefa;
 
 import java.util.ArrayList;
@@ -7,6 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class TarefaService {
+    Tarefa tarefa = new Tarefa();
     static List<Tarefa> lista = new ArrayList();
 
     public static void adicinarTarefa(Tarefa tarefa) {
@@ -19,12 +21,30 @@ public class TarefaService {
         lista.stream().forEach(System.out::println);
     }
 
-    public static void removerTarefa(String nome) {
-
-        System.out.println("tarefa removida com sucesso");
+    public static void removerTarefa(int id) {
+        boolean removeu = lista.removeIf(tarefa -> tarefa.getID() == id);
+        if(removeu){
+            System.out.println("tarefa removida com sucesso");
+        }else{
+            System.out.println("nenhum tarefa encontrada com ID " + id);
+        }
     }
 
-    public void atulizarStatus(String nomeTitulo, String n) {
+    public static void concluirTarefa(int id) {
+        for (Tarefa tarefa : lista) {
+
+            // se o ID desta tarefa for igual ao id recebido:
+            if (tarefa.getID() == id) {
+                //     mude o status para concluído
+                tarefa.setStatusAtv(Status.CONCLUIDO);
+                System.out.println("atividade concluida");
+                return;
+            }
+            //     saia do método com return
+        }
+
+        System.out.println("nenhum encontrado");
+        // se chegou aqui, não encontrou: avise o usuário
     }
 
 
