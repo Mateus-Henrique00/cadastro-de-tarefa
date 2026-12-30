@@ -1,13 +1,13 @@
 package com.model;
 
-import com.enums.Processo;
+import com.enums.Status;
 
 public class Tarefa {
     private static int contador = 1;
     private  int ID;
     private String titulo;
     private int prioridade;
-    private Processo statusAtv;
+    private Status statusAtv;
 
     public Tarefa() {
     }
@@ -16,10 +16,10 @@ public class Tarefa {
         this.titulo = titulo;
         this.prioridade = prioridade;
         this.ID = contador ++;
-
-
+        this.statusAtv = Status.EM_ANDAMENTO;
     }
-    ;
+
+
 
     public String getTitulo() {
         return titulo;
@@ -37,11 +37,11 @@ public class Tarefa {
         this.prioridade = prioridade;
     }
 
-    public Processo getStatusAtv(Processo processo) {
+    public Status getStatusAtv(Status processo) {
         return statusAtv;
     }
 
-    public void setStatusAtv(Processo statusAtv) {
+    public void setStatusAtv(Status statusAtv) {
         this.statusAtv = statusAtv;
     }
 

@@ -1,6 +1,6 @@
 package com.enums;
 
-public enum Processo {
+public enum Status {
     CONCLUIDO,
     PENDENTE,
     ATRASADA,

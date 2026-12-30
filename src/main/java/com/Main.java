@@ -1,4 +1,5 @@
 package com;
+import com.enums.Status;
 import com.model.Tarefa;
 import com.service.TarefaService;
 import java.util.Scanner;
@@ -8,6 +9,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         String op;
+        int prio;
         int opcao = 0;
         do {
             System.out.println("=========MENU=========");
@@ -33,7 +35,6 @@ public class Main {
                     String nomeAtv = sc.nextLine();
 
                     System.out.println("digite de 1 a 3 prioridade");
-                    int prio = 0;
                     try {
                         String p = sc.nextLine();
                         prio = Integer.parseInt(p);
@@ -41,14 +42,17 @@ public class Main {
                         System.out.println("letras ou numeros invalidos");
                         break;
                     }
+                    if(prio == 1 || prio == 2 || prio == 3){
 
-
-                    Tarefa tarefa = new Tarefa(nomeAtv, prio);
-                    TarefaService.adicinarTarefa(tarefa);
-                    break;
-
+                        Tarefa tarefa = new Tarefa(nomeAtv, prio);
+                        TarefaService.adicinarTarefa(tarefa);
+                        break;
+                    }else {
+                        System.out.println("Você digitou algum numero que não corresponde a 1,2,3");
+                        break;
+                    }
                 case 2:
-
+                    TarefaService.listarPorPrioridade();
                     break;
 
                 case 3:
@@ -60,6 +64,10 @@ public class Main {
                     System.out.println("digite o titulo da tarefa a ser removido: ");
                     String remove = sc.nextLine();
                     TarefaService.removerTarefa(remove);
+                    break;
+
+                default:
+                    System.out.println("Opção invalida");
 
             }
 

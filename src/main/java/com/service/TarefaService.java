@@ -3,6 +3,7 @@ package com.service;
 import com.model.Tarefa;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class TarefaService {
@@ -13,9 +14,9 @@ public class TarefaService {
         System.out.println("tarefa adicionada com sucesso");
     }
 
-    public static void listarPorPrioridade(String n) {
-        //List<Tarefa> u = lista.stream().filter(T -> T.getPrioridade()).toList();
-        //System.out.println(u);
+    public static void listarPorPrioridade() {
+        lista.sort(Comparator.comparing(Tarefa::getPrioridade));
+        lista.stream().forEach(System.out::println);
     }
 
     public static void removerTarefa(String nome) {
