@@ -37,7 +37,7 @@ public class Tarefa {
         this.prioridade = prioridade;
     }
 
-    public Status getStatusAtv(Status processo) {
+    public Status getStatusAtv() {
         return statusAtv;
     }
 
