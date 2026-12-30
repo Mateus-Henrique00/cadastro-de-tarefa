@@ -44,7 +44,6 @@ public class Main {
 
                     } catch (NumberFormatException e) {
                         System.out.println("letras ou numeros invalidos");
-                        sc.nextLine();
                         break;
                     }
                     if (prio == 1 || prio == 2 || prio == 3) {
@@ -82,6 +81,7 @@ public class Main {
                         remo = Integer.parseInt(remove);
                     } catch (NumberFormatException e) {
                         System.out.println("letra ou numero digitado não corresponde ao id");
+                        break;
                     }
                     TarefaService.removerTarefa(remo);
                     break;
@@ -89,6 +89,7 @@ public class Main {
 
                 case 5:
                     System.out.println("saindo");
+                    break;
 
                 default:
                     System.out.println("Opção invalida");

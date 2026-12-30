@@ -8,7 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 
 public class TarefaService {
-    Tarefa tarefa = new Tarefa();
+    Tarefa tarefa;
     static List<Tarefa> lista = new ArrayList();
 
     public static void adicinarTarefa(Tarefa tarefa) {
